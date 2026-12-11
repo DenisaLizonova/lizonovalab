@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lizoňová Lab: Drug Delivery and Controlled Release</title>
 <meta name="description" content="Research group at UCT Prague developing drug delivery systems with controlled release, tested in advanced in vitro models.">
@@ -729,7 +730,7 @@ mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttr
 document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
 const views=['home','news','people','leader','collaborations','research','topic','publications','contact'];
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-sub]');if(!a)return;ev.preventDefault();const el=document.getElementById(a.dataset.sub);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
-const show=()=>{const h=location.hash.slice(1);
+const show=()=>{const pm=location.pathname.match(/^\/news\/([^/]+)\/?$/);const h=pm?'news-'+pm[1]:location.hash.slice(1);
  const tp=h.startsWith('topic-')&&topics.find(t=>t.id&&'topic-'+t.id===h);
  if(tp){const on=[...phd,...st,...ex].filter(p=>p.n&&(p.t||'').includes('#topic-'+tp.id));
  const who=on.length?`<div class="whoon"><span>On this project:</span>${on.map(p=>`<a href="#people-${slug(p.n)}">${p.n}</a>`).join('')}</div>`:'';
@@ -738,14 +739,16 @@ const show=()=>{const h=location.hash.slice(1);
  document.getElementById('topic-full').innerHTML=`<article class="full" style="border-bottom:0;margin-bottom:0"><h1>${tp.t||tp.h}</h1>${who}${snav}<div class="body">${tp.b}</div>${sub}</article>`;}
  const pers=h.startsWith('people-')&&document.getElementById('p-'+h.slice(7));
  const ni=h.startsWith('news-')?news.findIndex(n=>n.id===h):-1;
- if(ni>=0){document.getElementById('news-all').innerHTML=newsOne(ni);document.getElementById('news-lead').style.display='none'}
+ if(ni>=0){document.getElementById('news-all').innerHTML=newsOne(ni);try{history.replaceState(null,'','/news/'+news[ni].id.replace(/^news-/,'')+'/')}catch(e){}document.getElementById('news-lead').style.display='none'}
  else if(h==='news'||h===''||!h){document.getElementById('news-all').innerHTML=newsList();document.getElementById('news-lead').style.display=''}
  const art=h==='theses'&&document.getElementById(h);const v=tp?'topic':pers?'people':h==='conferences'?'publications':h==='theses'?'leader':ni>=0?'news':views.includes(h)?h:'home';const nv=v==='topic'?'research':v;
  for(const x of views){document.getElementById('v-'+x).classList.toggle('on',x===v)}
  for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+nv),a.getAttribute('href')==='#'+nv?a.setAttribute('aria-current','page'):null;
  if(pers)requestAnimationFrame(()=>{pers.scrollIntoView({block:'center'});pers.classList.add('hl');setTimeout(()=>pers.classList.remove('hl'),2200)});
  if(art)requestAnimationFrame(()=>art.scrollIntoView());else if(h==='conferences')requestAnimationFrame(()=>document.getElementById('conferences').scrollIntoView());else window.scrollTo(0,0)};
-window.addEventListener('hashchange',show);show();
+window.addEventListener('hashchange',show);window.addEventListener('popstate',show);
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(!a||a.dataset.sub||location.pathname==='/')return;ev.preventDefault();history.pushState(null,'','/'+a.getAttribute('href'));show()});
+show();
 }
 </script>
 <script data-goatcounter="https://lizonovalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
