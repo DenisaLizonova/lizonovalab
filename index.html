@@ -89,6 +89,16 @@ p{margin:0 0 14px;max-width:68ch}
 .pi{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .pi-ph{width:100%;height:auto;border-radius:16px;display:block}
 .pi-fig{margin:0}.pi-fig figcaption{margin-top:8px;font-size:12px;color:var(--mute)}
+.pi-side{display:flex;flex-direction:column;gap:22px}
+.pi-contact{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px}
+.pi-contact .lbl{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
+.pi-contact ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.pi-contact li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.pi-contact svg{width:18px;height:18px;margin-top:1px;color:var(--teal)}
+.pi-contact a{justify-self:start;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.pi-contact a:hover{color:var(--teal);border-color:var(--teal)}
+.pi-contact .adr{color:var(--mute)}
+
 .facts{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 4px}
 .facts div{border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:120px}
 .facts b{display:block;font-size:28px;line-height:1.1}.facts span{font-size:13px;color:var(--mute)}
@@ -129,7 +139,7 @@ p{margin:0 0 14px;max-width:68ch}
 nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(20,33,61,.12);padding:8px max(5vw,18px) 14px;flex-direction:column;gap:2px}
 header.open nav{display:flex}
 nav a{min-height:48px;font-size:17px;padding:0 12px}}
-@media(max-width:700px){.pi{grid-template-columns:minmax(0,1fr)}.pi-ph{max-width:260px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:700px){.pi{grid-template-columns:minmax(0,1fr)}.pi-ph{max-width:260px}.pi-side{display:contents}.pi-fig{order:1}.pi>div:not(.pi-side){order:2}.pi-contact{order:3;max-width:420px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
 .chips button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -298,7 +308,14 @@ footer a{color:var(--mute)}
 <section class="view" id="v-leader">
 <div class="band"><div class="wrap">
 <div class="pi">
-<figure class="pi-fig"><img class="pi-ph" src="photos/lizonova_portrait_v3.jpg" alt="Ing. Denisa Lizoňová, Ph.D." width="900" height="1200"><figcaption>Photo: Tomáš Balický</figcaption></figure>
+<div class="pi-side"><figure class="pi-fig"><img class="pi-ph" src="photos/lizonova_portrait_v3.jpg" alt="Ing. Denisa Lizoňová, Ph.D." width="900" height="1200"><figcaption>Photo: Tomáš Balický</figcaption></figure><div class="pi-contact"><p class="lbl">Contact</p><ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><a href="mailto:denisa.lizonova@vscht.cz">denisa.lizonova@vscht.cz</a></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.2l1.6 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.6V17a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:+420220443305" style="white-space:nowrap">+420 220 443 305</a></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="adr">Department of Chemical Engineering<br>University of Chemistry and Technology Prague<br>Technická 3, 166 28 Prague 6<br>Czech Republic</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10.5V16M9 8v.01M12.5 16V8h1.7a4 4 0 0 1 0 8z"/></svg><a href="https://orcid.org/0000-0003-1478-9754" target="_blank" rel="noopener">ORCID 0000-0003-1478-9754</a></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L12 4l9.5 5.5L12 15z"/><path d="M6.5 12v4.2c1.6 1.5 3.5 2.3 5.5 2.3s3.9-.8 5.5-2.3V12"/></svg><a href="https://scholar.google.cz/citations?user=2ubAK4AAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13c0-1.8 1-2.6 2.3-2.6 1.4 0 2.2.9 2.2 2.6V16"/></svg><a href="https://www.linkedin.com/in/denisa-lizonova-153715164/" target="_blank" rel="noopener">LinkedIn</a></li>
+</ul></div></div>
 <div>
 <h1>Ing. Denisa Lizoňová, Ph.D.</h1>
 <div class="sub">Group leader · Assistant Professor, Department of Chemical Engineering, UCT Prague</div>
@@ -309,7 +326,6 @@ footer a{color:var(--mute)}
 <div><b>10</b><span>h-index</span></div><div><b>278</b><span>citations</span></div><div><b>13</b><span>students currently in the group</span></div><div><b>29</b><span>supervised theses defended</span></div>
 </div>
 <p class="note">h-index and citations: Google Scholar, as of November 2026. Theses include those supervised and co-supervised.</p>
-<div class="links"><a href="mailto:Denisa.Lizonova@vscht.cz">Denisa.Lizonova@vscht.cz</a> · <a href="https://orcid.org/0000-0003-1478-9754">ORCID</a> · <a href="https://scholar.google.cz/citations?user=2ubAK4AAAAAJ">Google Scholar</a> · <a href="https://www.linkedin.com/in/denisa-lizonova-153715164">LinkedIn</a></div>
 </div>
 </div>
 </div></div>
